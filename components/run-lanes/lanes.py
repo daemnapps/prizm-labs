@@ -6,10 +6,13 @@
     lanes.py relink          after new team folders appear: add the missing brand links (safe to run any time)
     lanes.py share PATH      send one private run (a folder under runs/) to the team: moved there, linked back here
     lanes.py undo            put runs/ back the way `apply` found it
+    lanes.py mirror          copy each private brand's runs into that brand's own Drive folder (never a linked team folder)
+    lanes.py drive BRAND     print the brand's own Drive folder (set DRIVE_ROOT to it when a tool runs for the brand)
 
 The settings live outside this repo (they name brands and folders), in LANES_FILE (default ~/.prizm/lanes.json):
 
-    {"team_runs": "<the team's runs folder>", "shared_brands": ["brand_a", "brand_b"]}
+    {"team_runs": "<the team's runs folder>", "shared_brands": ["brand_a", "brand_b"],
+     "brand_drive": {"brand_c": "<its own Drive folder>"}}
 
 Rule: a run is private unless it is a shared brand's folder (runs/<tool>/<brand>/) or it was sent with `share`.
 New work lands private by default. What the team already had on the day of `apply` stays reachable (its run folders
@@ -146,11 +149,56 @@ def undo():
     return 0
 
 
+def mirror():
+    """For each private brand in brand_drive: copy its runs (any folder under runs/ named after the brand) into
+    <its Drive folder>/runs/, same paths. Only the brand's own work goes; symlinks (the team's lanes, past runs linked
+    in) are never followed or copied. New or changed files only; nothing is deleted on either side."""
+    import subprocess
+    c = json.loads(CONF.read_text()) if CONF.is_file() else {}
+    brands = c.get("brand_drive") or {}
+    if not brands:
+        sys.exit("No brand_drive in %s." % CONF)
+    for brand, folder in brands.items():
+        dest = Path(os.path.expanduser(folder))
+        if not dest.is_dir():
+            print("%s: Drive folder not there (is the Drive signed in?): %s" % (brand, dest)); continue
+        mine = []
+        for p in RUNS.rglob("*"):
+            if p.is_symlink() or not p.is_file():
+                continue
+            rel = p.relative_to(RUNS)
+            if brand not in rel.parts[:-1] or "__pycache__" in rel.parts or p.name == ".DS_Store":
+                continue
+            if any(q.is_symlink() for q in p.parents if RUNS in q.parents):
+                continue
+            mine.append(str(rel))
+        if not mine:
+            print("%s: no runs yet" % brand); continue
+        (dest / "runs").mkdir(exist_ok=True)
+        lst = STATE.parent / ("mirror-%s.txt" % brand)
+        lst.write_text("\n".join(mine) + "\n")
+        r = subprocess.run(["rsync", "-rt", "--no-links", "--files-from", str(lst), str(RUNS) + "/", str(dest / "runs") + "/"],
+                           capture_output=True, text=True)
+        print("%s: %d files mirrored to %s" % (brand, len(mine), dest / "runs") if r.returncode == 0 else "%s: mirror failed" % brand)
+    return 0
+
+
+def drive(brand):
+    c = json.loads(CONF.read_text()) if CONF.is_file() else {}
+    d = (c.get("brand_drive") or {}).get(brand)
+    if not d:
+        sys.exit("No Drive folder for %s in %s." % (brand, CONF))
+    print(os.path.expanduser(d))
+    return 0
+
+
 if __name__ == "__main__":
     a = sys.argv[1:] or ["plan"]
-    do = {"plan": plan, "apply": apply, "relink": relink, "undo": undo}
+    do = {"plan": plan, "apply": apply, "relink": relink, "undo": undo, "mirror": mirror}
     if a[0] == "share" and len(a) == 2:
         sys.exit(share(a[1]))
+    if a[0] == "drive" and len(a) == 2:
+        sys.exit(drive(a[1]))
     if a[0] not in do:
         sys.exit(__doc__)
     sys.exit(do[a[0]]())

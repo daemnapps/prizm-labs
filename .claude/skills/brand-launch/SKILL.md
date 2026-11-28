@@ -14,9 +14,12 @@ and added to `launch.json`.
 
 ## Private by default
 
-Every step of a launch runs with `PRIVATE_BRAND=1` in its environment. With it set, no tool reaches any Google Drive
-(the company's shared drives included) unless `DRIVE_ACCOUNT` names the brand's own Drive account, and research is
-never pushed to a public repository. Output stays in Prizm's private `runs/` and the brand's private repo.
+Every step of a launch runs with `PRIVATE_BRAND=1` and `DRIVE_ROOT=$(python3 components/run-lanes/lanes.py drive <brand>)`
+in its environment: the brand's own Drive folder (set in `~/.prizm/lanes.json`, `brand_drive`) is the only Drive any
+tool reaches; no company shared drive is read or written; research is never pushed to a public repository. A brand
+with no Drive folder yet gets none (make one first). After each step, `python3 components/run-lanes/lanes.py mirror`
+copies the brand's runs into its Drive folder. Output stays in Prizm's private `runs/`, the brand's private repo and its
+own Drive folder.
 
 ## 1. Start
 

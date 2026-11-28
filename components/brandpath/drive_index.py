@@ -112,6 +112,9 @@ def mount():
     None for a worker-spawned job (DRIVE_MOUNT=off, LD-26 (mount switch))."""
     if os.environ.get("DRIVE_MOUNT") == "off":
         return None
+    root = os.environ.get("DRIVE_ROOT")          # a private brand's own Drive folder, used as its whole Drive
+    if root:
+        return pathlib.Path(root) if pathlib.Path(root).is_dir() else None
     want = os.environ.get("DRIVE_ACCOUNT")       # a private brand names its own Drive account; others are never read
     if os.environ.get("PRIVATE_BRAND") == "1" and not want:
         return None

@@ -107,6 +107,10 @@ def route(find_mount=None):
     configured lookup, else the one key loader, so a person's ~/.upright-keys.env counts; LD-47
     (Drive sweep) step 1.6, 2026-10-20). An empty one is no key."""
     find_mount = find_mount or mount
+    if os.environ.get("DRIVE_ROOT"):
+        if find_mount() is not None:
+            return "mount"                  # a private brand's own Drive folder: the folder, never the API
+        raise NoDrive(NO_DRIVE)
     if os.environ.get("PRIVATE_BRAND") == "1" and not os.environ.get("DRIVE_ACCOUNT"):
         raise NoDrive(NO_DRIVE)             # a private brand reaches no Drive but its own
     from . import engine as _keys          # the real lookup, not a test's stand-in engine: no network here
