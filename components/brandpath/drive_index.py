@@ -112,7 +112,12 @@ def mount():
     None for a worker-spawned job (DRIVE_MOUNT=off, LD-26 (mount switch))."""
     if os.environ.get("DRIVE_MOUNT") == "off":
         return None
+    want = os.environ.get("DRIVE_ACCOUNT")       # a private brand names its own Drive account; others are never read
+    if os.environ.get("PRIVATE_BRAND") == "1" and not want:
+        return None
     for m in accounts():
+        if want and want not in m.name:
+            continue
         s = m / "Shared drives" / "Shared Assets"
         if s.is_dir():
             return s

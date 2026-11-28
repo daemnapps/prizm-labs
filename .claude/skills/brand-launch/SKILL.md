@@ -12,6 +12,12 @@ Everything runs from Prizm Labs: Prizm's own keys (its `.env`) and Prizm's own p
 do not fill it from general knowledge, do not invent its how-to. Show it on the page as a gap, so the tool gets built
 and added to `launch.json`.
 
+## Private by default
+
+Every step of a launch runs with `PRIVATE_BRAND=1` in its environment. With it set, no tool reaches any Google Drive
+(the company's shared drives included) unless `DRIVE_ACCOUNT` names the brand's own Drive account, and research is
+never pushed to a public repository. Output stays in Prizm's private `runs/` and the brand's private repo.
+
 ## 1. Start
 
 - Ask for one line if it wasn't given: the product or ingredient, and the market. That line is the hunch. Nothing else

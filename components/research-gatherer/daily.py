@@ -260,7 +260,23 @@ def produced(wt):
     return ok, other
 
 
+def _public(wt):
+    """True when origin is a public GitHub repository (or that cannot be ruled out): research is never pushed there."""
+    try:
+        url = subprocess.run(["git", "-C", str(wt), "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+        m = re.search(r"github\.com[:/]+([^/]+/[^/.]+)", url)
+        if not m:
+            return False
+        r = subprocess.run(["gh", "repo", "view", m.group(1), "--json", "visibility", "-q", ".visibility"],
+                           capture_output=True, text=True, timeout=30)
+        return r.returncode != 0 or r.stdout.strip().upper() != "PRIVATE"
+    except Exception:
+        return True
+
+
 def push(wt, tries=5):
+    if _public(wt):
+        return False, "origin is public (or its visibility could not be read): research is never pushed there"
     for i in range(tries):
         r = subprocess.run(["git", "-C", str(wt), "push", "-q", "origin", "HEAD:main"], capture_output=True, text=True)
         if r.returncode == 0:
