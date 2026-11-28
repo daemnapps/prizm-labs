@@ -21,7 +21,7 @@ with no Drive folder yet gets none (make one first). After each step, `python3 c
 copies the brand's runs into its Drive folder. Output stays in Prizm's private `runs/`, the brand's private repo and its
 own Drive folder.
 
-Never run a tool from `lab/`: in this checkout `lab/` is a link into the team workspace, so a tool there runs the team's code, keys and run folder. If a step's tool lives only in `lab/`, it is a gap: bring it into `components/` first.
+Never run a tool from a team workspace's `lab/`: a tool there runs the team's code, keys and run folder. If a step's tool lives only there, it is a gap: bring it into `components/` first.
 
 ## 1. Start
 

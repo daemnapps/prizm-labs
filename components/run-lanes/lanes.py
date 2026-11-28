@@ -8,6 +8,7 @@
     lanes.py undo            put runs/ back the way `apply` found it
     lanes.py mirror          copy each private brand's runs into that brand's own Drive folder (never a linked team folder)
     lanes.py drive BRAND     print the brand's own Drive folder (set DRIVE_ROOT to it when a tool runs for the brand)
+    lanes.py detach PATH     turn one shortcut into a team workspace into this repo's own private folder (past items kept reachable)
 
 The settings live outside this repo (they name brands and folders), in LANES_FILE (default ~/.prizm/lanes.json):
 
@@ -96,6 +97,50 @@ def snapshot(c):
         if not top.name.startswith("."):
             place(top, RUNS / top.name, 1)
     print("kept reachable: %d run folders linked, %d files copied" % (links, files))
+
+
+def detach(path):
+    """Turn one shortcut into the team's workspace (a symlink inside this repo) into this repo's own private folder.
+    What the team had stays reachable (its files and deep folders linked, top-level files copied); anything written
+    from now on stays here. The link it replaced is remembered, so `undo-detach` can put it back."""
+    p = (REPO / path)
+    if not p.is_symlink():
+        sys.exit("%s is not a shortcut." % path)
+    target = Path(os.readlink(p))
+    target = target if target.is_absolute() else (p.parent / target).resolve()
+    st = json.loads(STATE.read_text()) if STATE.is_file() else {}
+    st.setdefault("detached", {})[path] = str(target)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(st, indent=1))
+    p.unlink()
+    links = files = 0
+
+    def place(src, dst, depth):
+        nonlocal links, files
+        if dst.exists() or dst.is_symlink():
+            return
+        if src.is_file():
+            if depth <= 1:
+                shutil.copy2(src, dst); files += 1         # a top-level file: a private copy from now on
+            else:
+                dst.symlink_to(src); links += 1            # a past record: linked, never copied
+        elif src.is_dir():
+            if depth >= 3:
+                dst.symlink_to(src, target_is_directory=True); links += 1
+            else:
+                dst.mkdir()                                # a grouping folder: real here, new work stays private
+                for ch in sorted(src.iterdir()):
+                    if not ch.name.startswith("."):
+                        place(ch, dst / ch.name, depth + 1)
+
+    place(target, p, 0 if target.is_file() else 1) if target.is_file() else None
+    if target.is_dir():
+        p.mkdir()
+        for ch in sorted(target.iterdir()):
+            if not ch.name.startswith("."):
+                place(ch, p / ch.name, 1)
+    print("%s: now its own folder · %d past items linked, %d files copied" % (path, links, files))
+    return 0
 
 
 def apply():
@@ -199,6 +244,8 @@ if __name__ == "__main__":
         sys.exit(share(a[1]))
     if a[0] == "drive" and len(a) == 2:
         sys.exit(drive(a[1]))
+    if a[0] == "detach" and len(a) == 2:
+        sys.exit(detach(a[1]))
     if a[0] not in do:
         sys.exit(__doc__)
     sys.exit(do[a[0]]())
