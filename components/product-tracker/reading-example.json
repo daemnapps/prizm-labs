@@ -1,0 +1,25 @@
+{
+ "page_name": "<Brand> Research",
+ "title": "<Brand>, <what it sells>",
+ "take": [
+  [
+   "<the point>",
+   "<why, in a few words>"
+  ]
+ ],
+ "formats": [
+  {
+   "name": "<what you see>",
+   "what": "<why it matters, one line>",
+   "ads": [
+    "<ad number from digest>"
+   ]
+  }
+ ],
+ "offer": [
+  "<price>"
+ ],
+ "limits": [
+  "<what the read could not see>"
+ ]
+}
