@@ -6,742 +6,848 @@
    "folder": ".claude/skills/3d-print",
    "does": "Builds and files 3D sets for pictures",
    "lane": "CAST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "ad-handoff",
    "folder": ".claude/skills/ad-handoff",
    "does": "Passes finished ad batch to whoever uploads it",
    "lane": "HANDOFF",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "ad-review",
    "folder": ".claude/skills/ad-review",
    "does": "A person reviews finished ads and requests changes",
    "lane": "LOOP",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "ad-variations",
    "folder": ".claude/skills/ad-variations",
    "does": "Makes new versions of proven winning ads",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "ad-workflow",
    "folder": ".claude/skills/ad-workflow",
    "does": "Runs video ad pipeline from ideas to editor",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "ask-first",
    "folder": ".claude/skills/ask-first",
    "does": "Answers team questions from existing rules first",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "asset-index",
    "folder": ".claude/skills/asset-index",
    "does": "Finds and tags footage for storyboard shots",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "atlas-view",
    "folder": ".claude/skills/atlas-view",
    "does": "Draws one map page for one tool",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "avatar-profile",
    "folder": ".claude/skills/avatar-profile",
    "does": "Builds and checks one customer profile",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "brand-activation",
    "folder": ".claude/skills/brand-activation",
    "does": "Shows what a brand needs to switch on",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "brand-intake",
    "folder": ".claude/skills/brand-intake",
    "does": "Fills brand folder from its files and website",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "brand-launch",
    "folder": ".claude/skills/brand-launch",
    "does": "Runs a new brand launch from one idea",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "brand-research",
    "folder": ".claude/skills/brand-research",
    "does": "Runs a brand's customer research end to end",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "brief-handoff",
    "folder": ".claude/skills/brief-handoff",
    "does": "Sends briefs to makers and collects files",
    "lane": "HANDOFF",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "caption-look",
    "folder": ".claude/skills/caption-look",
    "does": "Switches the caption style on a video",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "cast-deslop",
    "folder": ".claude/skills/cast-deslop",
    "does": "Makes generated characters look real for video",
    "lane": "CAST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "casting",
    "folder": ".claude/skills/casting",
    "does": "Finds who already plays a character role",
    "lane": "CAST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "component-create",
    "folder": ".claude/skills/component-create",
    "does": "Adds a new tool through reuse-first checks",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "copywriter",
    "folder": ".claude/skills/copywriter",
    "does": "Writes ad words: headlines, text, captions",
    "lane": "COPY",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "creative-strategist",
    "folder": ".claude/skills/creative-strategist",
    "does": "Finds one ad idea from customer research",
    "lane": "COPY",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "creator-kit",
    "folder": ".claude/skills/creator-kit",
    "does": "Runs creator briefs, footage and approvals",
    "lane": "HANDOFF",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "design-bench",
    "folder": ".claude/skills/design-bench",
    "does": "Compares design models on one brief blind",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "design-mock",
    "folder": ".claude/skills/design-mock",
    "does": "Turns a written page into a committed mock",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "dev-issues",
    "folder": ".claude/skills/dev-issues",
    "does": "Files dev lists into the issue queue",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "email-design",
    "folder": ".claude/skills/email-design",
    "does": "Designs a month of emails and their build",
    "lane": "EMAIL",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "email-production",
    "folder": ".claude/skills/email-production",
    "does": "Makes a month of emails as drafts",
    "lane": "EMAIL",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "email-review",
    "folder": ".claude/skills/email-review",
    "does": "Reviews designed emails on a live page",
    "lane": "EMAIL",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "email-upload",
    "folder": ".claude/skills/email-upload",
    "does": "Puts finished email in email platform as draft",
    "lane": "EMAIL",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "focus",
    "folder": ".claude/skills/focus",
    "does": "Trims session memory around one task",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "frame-edit",
    "folder": ".claude/skills/frame-edit",
    "does": "Changes one thing on one video scene",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "gut-check",
    "folder": ".claude/skills/gut-check",
    "does": "Adversarial review of a decision by fresh reviewers",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "image-draft",
    "folder": ".claude/skills/image-draft",
    "does": "Turns image briefs into judged drafts",
    "lane": "IMAGE",
-   "duplicate_of": "image-production"
+   "duplicate_of": "image-production",
+   "keep": "keep"
   },
   {
    "name": "image-edit",
    "folder": ".claude/skills/image-edit",
    "does": "Fixes one thing on a finished picture",
    "lane": "IMAGE",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "image-production",
    "folder": ".claude/skills/image-production",
    "does": "Makes and files judged pictures from a request",
    "lane": "IMAGE",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "image-sequence",
    "folder": ".claude/skills/image-sequence",
    "does": "Makes carousel slides from one picture",
    "lane": "IMAGE",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "image-teardown",
    "folder": ".claude/skills/image-teardown",
    "does": "Breaks down a competitor static into a brief",
    "lane": "IMAGE",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "image-variation",
    "folder": ".claude/skills/image-variation",
    "does": "Makes single-change variations of a picture",
    "lane": "IMAGE",
-   "duplicate_of": "ad-variations"
+   "duplicate_of": "ad-variations",
+   "keep": "keep"
   },
   {
    "name": "image-writing",
    "folder": ".claude/skills/image-writing",
    "does": "Writes the brief for a torn-down static",
    "lane": "COPY",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "ingredient-evidence",
    "folder": ".claude/skills/ingredient-evidence",
    "does": "Collects published studies for one ingredient",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "marketing-calendar",
    "folder": ".claude/skills/marketing-calendar",
    "does": "Plan a month of email and text sends",
    "lane": "EMAIL",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "media-buying",
    "folder": ".claude/skills/media-buying",
    "does": "Judge live ads and suggest spend calls",
    "lane": "MEDIA",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "meta-upload",
    "folder": ".claude/skills/meta-upload",
    "does": "Files finished ads for approval before upload",
    "lane": "MEDIA",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "mini-compare",
    "folder": ".claude/skills/mini-compare",
    "does": "Compare my setup against the shared machine",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "mini-debug",
    "folder": ".claude/skills/mini-debug",
    "does": "Escalate a failed shared-machine run to a developer",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "mini-list",
    "folder": ".claude/skills/mini-list",
    "does": "List what the shared machine can run now",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "mini-run",
    "folder": ".claude/skills/mini-run",
    "does": "Start a run on the shared machine",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "mini-status",
    "folder": ".claude/skills/mini-status",
    "does": "Check the status of your shared-machine runs",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "naming",
    "folder": ".claude/skills/naming",
    "does": "Name deliveries and ads to the convention",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "narrator-montage",
    "folder": ".claude/skills/narrator-montage",
    "does": "Produce a narrator-voiceover video ad from a brief",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-bulk-fulfill",
    "folder": ".claude/skills/next-bulk-fulfill",
    "does": "Sync shipping tracking numbers to orders in bulk",
    "lane": "ASSIST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-bulk-move",
    "folder": ".claude/skills/next-bulk-move",
    "does": "Move store orders between locations in bulk",
    "lane": "ASSIST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-bulk-subscription",
    "folder": ".claude/skills/next-bulk-subscription",
    "does": "Pause, cancel or change store subscriptions in bulk",
    "lane": "ASSIST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-campaigns-build",
    "folder": ".claude/skills/next-campaigns-build",
    "does": "Assemble a campaign page from its approved packet",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-campaigns-create",
    "folder": ".claude/skills/next-campaigns-create",
    "does": "Set up campaign offers and prices",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-campaigns-os",
    "folder": ".claude/skills/next-campaigns-os",
    "does": "Coordinate a campaign's full lifecycle steps",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-campaigns-os-setup",
    "folder": ".claude/skills/next-campaigns-os-setup",
    "does": "Prepare a campaign repo from its packet",
    "lane": "PAGES",
-   "duplicate_of": "next-campaigns-setup"
+   "duplicate_of": "next-campaigns-setup",
+   "keep": "keep"
   },
   {
    "name": "next-campaigns-polish",
    "folder": ".claude/skills/next-campaigns-polish",
    "does": "Polish a campaign page before testing",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-campaigns-qa",
    "folder": ".claude/skills/next-campaigns-qa",
    "does": "Test a campaign page against its spec",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-campaigns-setup",
    "folder": ".claude/skills/next-campaigns-setup",
    "does": "Start a new campaign page project",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-ops-scan",
    "folder": ".claude/skills/next-ops-scan",
    "does": "Scan one store for daily risks and delays",
    "lane": "ASSIST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-theme-design",
    "folder": ".claude/skills/next-theme-design",
    "does": "Turn a live website into a store design",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-theme-dev",
    "folder": ".claude/skills/next-theme-dev",
    "does": "Build and fix store themes in code",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "next-theme-figma",
    "folder": ".claude/skills/next-theme-figma",
    "does": "Prepare a design file for store theme build",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "outlier-brief",
    "folder": ".claude/skills/outlier-brief",
    "does": "Turn one owner idea into a concept brief",
    "lane": "QUEUE",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-catch-up",
    "folder": ".claude/skills/page-catch-up",
    "does": "Update a live page to the team template",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-change",
    "folder": ".claude/skills/page-change",
    "does": "Edit one page draft and share it",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-compare",
    "folder": ".claude/skills/page-compare",
    "does": "Compare versions of one page side by side",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-draft",
    "folder": ".claude/skills/page-draft",
    "does": "Start a new draft of a page",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-list",
    "folder": ".claude/skills/page-list",
    "does": "List your pages, drafts and their status",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-live",
    "folder": ".claude/skills/page-live",
    "does": "Publish a checked draft as the live page",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-server",
    "folder": ".claude/skills/page-server",
    "does": "Switch the always-on page server on or off",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "page-share",
    "folder": ".claude/skills/page-share",
    "does": "Share a page as the family starting template",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "personal-view",
    "folder": ".claude/skills/personal-view",
    "does": "Make your own copy of a dashboard view",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "product-research",
    "folder": ".claude/skills/product-research",
    "does": "Find winning products and deep-dive one competitor",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "promo-pack",
    "folder": ".claude/skills/promo-pack",
    "does": "Build a promotion pack for one moment",
    "lane": "ASSIST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "qc-check",
    "folder": ".claude/skills/qc-check",
    "does": "Run a quality check and return findings",
    "lane": "LOOP",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "recut",
    "folder": ".claude/skills/recut",
    "does": "Change one cut on the timeline",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "remake-clip",
    "folder": ".claude/skills/remake-clip",
    "does": "Remake one broken scene in a video run",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "research-round",
    "folder": ".claude/skills/research-round",
    "does": "Pull what an audience watches, ranked by views",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "review-request",
    "folder": ".claude/skills/review-request",
    "does": "File a review request in one step",
    "lane": "LOOP",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "review-status",
    "folder": ".claude/skills/review-status",
    "does": "Check where reviews stand",
    "lane": "LOOP",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "revision",
    "folder": ".claude/skills/revision",
    "does": "Apply only the owner's requested changes",
    "lane": "LOOP",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "slots",
    "folder": ".claude/skills/slots",
    "does": "Show what each worker slot is running",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "stage-check",
    "folder": ".claude/skills/stage-check",
    "does": "Check each handoff for a brief",
    "lane": "QUEUE",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "stage-handoff",
    "folder": ".claude/skills/stage-handoff",
    "does": "Pass a video brief to the next role",
    "lane": "HANDOFF",
-   "duplicate_of": "brief-handoff"
+   "duplicate_of": "brief-handoff",
+   "keep": "keep"
   },
   {
    "name": "statics-sprint",
    "folder": ".claude/skills/statics-sprint",
    "does": "Run a full round of static ads",
    "lane": "IMAGE",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "swipe-intake",
    "folder": ".claude/skills/swipe-intake",
    "does": "Saves and files competitor swipes into pools",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "swipe-paid",
    "folder": ".claude/skills/swipe-paid",
    "does": "Files a competitor's paid ad sweep into folders",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "system-fit",
    "folder": ".claude/skills/system-fit",
    "does": "Checks one piece of work against the system",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "system-ready",
    "folder": ".claude/skills/system-ready",
    "does": "Prepares work so others can use it",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "system-research",
    "folder": ".claude/skills/system-research",
    "does": "Checks whether something already exists before building",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "system-review",
    "folder": ".claude/skills/system-review",
    "does": "Reviews a workspace folder against the system",
    "lane": "OPS",
-   "duplicate_of": "system-fit"
+   "duplicate_of": "system-fit",
+   "keep": "keep"
   },
   {
    "name": "task-breakdown",
    "folder": ".claude/skills/task-breakdown",
    "does": "Breaks a problem into task cards",
    "lane": "ASSIST",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "teardown-copy",
    "folder": ".claude/skills/teardown-copy",
    "does": "Strips ad words to their brand-free structure",
    "lane": "COPY",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "teardown-email",
    "folder": ".claude/skills/teardown-email",
    "does": "Strips an email to its brand-free structure",
    "lane": "EMAIL",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "teardown-page",
    "folder": ".claude/skills/teardown-page",
    "does": "Strips a landing page to its structure",
    "lane": "PAGES",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "trendtrack",
    "folder": ".claude/skills/trendtrack",
    "does": "Pulls a brand's live ads from research tool",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "triage",
    "folder": ".claude/skills/triage",
    "does": "Opens and refreshes a findings list",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "video-briefs",
    "folder": ".claude/skills/video-briefs",
    "does": "Lists and opens video editing briefs",
    "lane": "HANDOFF",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "video-edit",
    "folder": ".claude/skills/video-edit",
    "does": "Sends finished videos to editing, returns cuts",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "video-production",
    "folder": ".claude/skills/video-production",
    "does": "Turns a video brief into judged clips",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "video-system-sync",
    "folder": ".claude/skills/video-system-sync",
    "does": "Keeps every video stage updated together",
    "lane": "OPS",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "video-teardown",
    "folder": ".claude/skills/video-teardown",
    "does": "Turns a creator video into a creator brief",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "video-writing",
    "folder": ".claude/skills/video-writing",
    "does": "Writes a swipe video into our brief",
    "lane": "VIDEO",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "voice-pull",
    "folder": ".claude/skills/voice-pull",
    "does": "Pulls new customer words from comments and emails",
    "lane": "PRIZM",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   },
   {
    "name": "winners",
    "folder": ".claude/skills/winners",
    "does": "Audits a brand's top ads and banks winners",
    "lane": "LOOP",
-   "duplicate_of": null
+   "duplicate_of": null,
+   "keep": "keep"
   }
  ]
 }
