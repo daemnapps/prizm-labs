@@ -42,6 +42,19 @@ Nothing joins the system without one row in `components.json`. The row is the co
 
 `"basis": "draft"` marks a row placed as a first proposal.
 
+### Lane, jobs, keep
+
+Three optional fields. A row without them is still valid; `check` rejects a value that is not on the list.
+
+| Field | Says | Values |
+|---|---|---|
+| `lane` | the session lane that owns it | `lanes` in `system.json` (14) |
+| `jobs` | the kind of model each step needs | step → `none`, `reads`, `checks` or `designs`. Never a model id: the model follows from `components/run-kit/run_kit/tiers.json` |
+| `keep` | whether it stays | `keep` (in use), `park` (set aside, not removed), `new` (not yet proven) |
+
+New work comes in through one front door, the `component-create` skill: research first and stop if it
+already exists, otherwise fit, build, ready, then the row and `check`.
+
 ## Use it
 
 Say what you want in plain words; Claude runs these.

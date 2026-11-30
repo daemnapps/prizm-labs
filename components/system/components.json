@@ -832,6 +832,27 @@
    "stage": null,
    "steps": [],
    "basis": "source"
+  },
+  {
+   "path": "components/media-buying",
+   "kind": "engine",
+   "does": "Judges every live Meta ad against its offer's break-even and records the owner's calls",
+   "role": "media-buyer",
+   "workflow": "all",
+   "stage": "launch",
+   "steps": [
+    "analyze",
+    "decide",
+    "act"
+   ],
+   "lane": "MEDIA",
+   "jobs": {
+    "analyze": "none",
+    "decide": "none",
+    "act": "none"
+   },
+   "keep": "new",
+   "basis": "source"
   }
  ]
 }

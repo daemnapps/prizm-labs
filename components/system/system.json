@@ -631,5 +631,45 @@
     "trendtrack"
    ]
   }
+ },
+ "lanes": {
+  "source": "copy of the 'lanes' keys in the owner's session list (handoffs/sides.json in the card system, outside this repo); update here when that list changes",
+  "ids": [
+   "OPS",
+   "VIDEO",
+   "IMAGE",
+   "COPY",
+   "CAST",
+   "LOOP",
+   "QUEUE",
+   "MEDIA",
+   "EMAIL",
+   "PAGES",
+   "PRIZM",
+   "ASSIST",
+   "TELLA",
+   "HANDOFF"
+  ]
+ },
+ "job_words": {
+  "source": "components/run-kit/run_kit/tiers.json 'shared' (reads, checks, designs); 'none' is a script that calls no model. A row never names a model id: the model follows from tiers.json.",
+  "ids": [
+   "none",
+   "reads",
+   "checks",
+   "designs"
+  ]
+ },
+ "keep_words": {
+  "ids": [
+   "keep",
+   "park",
+   "new"
+  ],
+  "means": {
+   "keep": "in use, stays as it is",
+   "park": "set aside, not in use, not removed",
+   "new": "just added, not yet proven"
+  }
  }
 }

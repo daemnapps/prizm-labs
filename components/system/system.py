@@ -56,6 +56,9 @@ def coverage(system, comps):
     kinds = {k["id"] for k in system["kinds"]}
     chains = {c["id"] for c in system["workflows"]}
     stages = stage_names(system)
+    lanes = set(system.get("lanes", {}).get("ids", []))
+    jobwords = set(system.get("job_words", {}).get("ids", []))
+    keeps = set(system.get("keep_words", {}).get("ids", []))
     problems, seen = [], {}
     for c in comps:
         p = c.get("path", "")
@@ -74,6 +77,19 @@ def coverage(system, comps):
             problems.append(f"{p}: stage '{c.get('stage')}' is not a stage")
         if not c.get("does"):
             problems.append(f"{p}: says nothing under 'does'")
+        if "lane" in c and c["lane"] not in lanes:
+            problems.append(f"{p}: lane '{c['lane']}' is not one of {', '.join(sorted(lanes))}")
+        if "keep" in c and c["keep"] not in keeps:
+            problems.append(f"{p}: keep '{c['keep']}' is not one of {', '.join(sorted(keeps))}")
+        if "jobs" in c:
+            if not isinstance(c["jobs"], dict):
+                problems.append(f"{p}: jobs must be a map of step to {', '.join(sorted(jobwords))}")
+            else:
+                for st, j in c["jobs"].items():
+                    if j not in jobwords:
+                        problems.append(f"{p}: jobs.{st} '{j}' is not one of {', '.join(sorted(jobwords))} (never a model id)")
+                    if c.get("steps") and st not in c["steps"]:
+                        problems.append(f"{p}: jobs names step '{st}' which is not in steps")
     for f in folders():
         if f not in seen and not any(k.startswith(f + "/") for k in seen):
             problems.append(f"{f} has no row: it is not connected to anything")
@@ -152,7 +168,9 @@ def cmd_place(a):
     print(json.dumps({"path": p, "kind": " | ".join(k["id"] for k in system["kinds"]), "does": "<what it does, in a few words>",
                       "role": "<a role id: roles.py list>", "workflow": " | ".join(c["id"] for c in system["workflows"]),
                       "stage": " | ".join(system["stages"]["order"]) + " (empty when workflow is system)",
-                      "steps": [], "basis": "source"}, indent=1))
+                      "steps": [], "lane": " | ".join(system["lanes"]["ids"]),
+                      "jobs": {"<step>": " | ".join(system["job_words"]["ids"])},
+                      "keep": " | ".join(system["keep_words"]["ids"]), "basis": "source"}, indent=1))
     print("\nThen: system.py check. " + system["connect"]["rule"])
 
 
