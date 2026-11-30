@@ -10,7 +10,8 @@
    "workflow": "all",
    "stage": "set-up",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": ".claude/skills/brand-activation",
@@ -20,7 +21,8 @@
    "workflow": "all",
    "stage": "set-up",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": "components/meta-strategy",
@@ -30,7 +32,8 @@
    "workflow": "all",
    "stage": "launch",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "MEDIA"
   },
   {
    "path": "components/my-feeds",
@@ -40,7 +43,8 @@
    "workflow": "all",
    "stage": "swipe",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": "components/swipe-paid",
@@ -50,7 +54,8 @@
    "workflow": "all",
    "stage": "swipe",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": "components/swipe-organic",
@@ -60,7 +65,8 @@
    "workflow": "all",
    "stage": "swipe",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": "components/intake",
@@ -72,7 +78,8 @@
    "steps": [
     "swipe"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": "components/triage",
@@ -82,7 +89,8 @@
    "workflow": "all",
    "stage": "swipe",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": "components/research-gatherer",
@@ -92,7 +100,8 @@
    "workflow": "all",
    "stage": "swipe",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PRIZM"
   },
   {
    "path": "components/research-fill",
@@ -102,7 +111,8 @@
    "workflow": "all",
    "stage": "swipe",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "PRIZM"
   },
   {
    "path": "components/feedback-forms",
@@ -112,7 +122,8 @@
    "workflow": "email",
    "stage": "production",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "EMAIL"
   },
   {
    "path": "components/video-teardown",
@@ -124,7 +135,8 @@
    "steps": [
     "teardown"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/image-teardown",
@@ -138,7 +150,8 @@
     "format",
     "labels"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "IMAGE"
   },
   {
    "path": "components/audio-teardown",
@@ -148,7 +161,8 @@
    "workflow": "video",
    "stage": "teardown",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/video-writing",
@@ -161,7 +175,8 @@
     "writing",
     "filed"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/image-writing",
@@ -177,7 +192,8 @@
     "brief",
     "filed"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "IMAGE"
   },
   {
    "path": "components/copywriter",
@@ -187,7 +203,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "COPY"
   },
   {
    "path": "components/language-layer",
@@ -197,7 +214,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "COPY"
   },
   {
    "path": "components/story-machine",
@@ -207,7 +225,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "COPY"
   },
   {
    "path": "components/briefs",
@@ -217,7 +236,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "COPY"
   },
   {
    "path": "components/video-production",
@@ -229,7 +249,8 @@
    "steps": [
     "production"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/casting",
@@ -239,7 +260,8 @@
    "workflow": "video",
    "stage": "production",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "CAST"
   },
   {
    "path": "components/3d",
@@ -249,7 +271,8 @@
    "workflow": "video",
    "stage": "production",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "CAST"
   },
   {
    "path": "components/video-edit",
@@ -262,7 +285,8 @@
     "edit",
     "card"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/video-edit-kit",
@@ -272,7 +296,8 @@
    "workflow": "video",
    "stage": "edit",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/asset-index",
@@ -282,7 +307,8 @@
    "workflow": "all",
    "stage": "edit",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/image-production",
@@ -295,7 +321,8 @@
     "number",
     "pictures"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "IMAGE"
   },
   {
    "path": "components/image-edit",
@@ -307,7 +334,8 @@
    "steps": [
     "card"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "IMAGE"
   },
   {
    "path": "components/ad-handoff",
@@ -317,7 +345,8 @@
    "workflow": "all",
    "stage": "launch",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "MEDIA"
   },
   {
    "path": "components/meta-upload",
@@ -327,7 +356,8 @@
    "workflow": "all",
    "stage": "launch",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "MEDIA"
   },
   {
    "path": "components/social-distribution",
@@ -337,7 +367,8 @@
    "workflow": "all",
    "stage": "launch",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "MEDIA"
   },
   {
    "path": "components/gdrive-creator",
@@ -347,7 +378,8 @@
    "workflow": "video",
    "stage": "production",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "VIDEO"
   },
   {
    "path": "components/marketing-calendar",
@@ -359,7 +391,8 @@
    "steps": [
     "month"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "EMAIL"
   },
   {
    "path": "components/email-production",
@@ -373,7 +406,8 @@
     "built",
     "number"
    ],
-   "basis": "source"
+   "basis": "source",
+   "lane": "EMAIL"
   },
   {
    "path": "components/offer-workspaces/page",
@@ -383,7 +417,8 @@
    "workflow": "page",
    "stage": "production",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PAGES"
   },
   {
    "path": "components/product-page",
@@ -393,7 +428,8 @@
    "workflow": "page",
    "stage": "production",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "PAGES"
   },
   {
    "path": "components/chain-runner",
@@ -403,7 +439,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "OPS"
   },
   {
    "path": "components/stage-check",
@@ -413,7 +450,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "OPS"
   },
   {
    "path": "components/quality-checks",
@@ -423,7 +461,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/run-kit",
@@ -433,7 +472,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "OPS"
   },
   {
    "path": "components/keys",
@@ -443,7 +483,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "OPS"
   },
   {
    "path": "components/funnel-tracking",
@@ -453,7 +494,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/roles",
@@ -463,7 +505,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "OPS"
   },
   {
    "path": "components/ad-variations",
@@ -473,7 +516,8 @@
    "workflow": "all",
    "stage": "edit",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "VIDEO"
   },
   {
    "path": "components/local-studio",
@@ -483,7 +527,8 @@
    "workflow": "all",
    "stage": "edit",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "VIDEO"
   },
   {
    "path": "components/creative-controls",
@@ -493,7 +538,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "COPY"
   },
   {
    "path": "components/marketing-doctrine",
@@ -503,7 +549,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "COPY"
   },
   {
    "path": "components/elements",
@@ -513,7 +560,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "COPY"
   },
   {
    "path": "components/culture",
@@ -523,7 +571,8 @@
    "workflow": "all",
    "stage": "teardown",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "PRIZM"
   },
   {
    "path": "components/distinct-six",
@@ -533,7 +582,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "COPY"
   },
   {
    "path": "components/creative-queue",
@@ -543,7 +593,8 @@
    "workflow": "all",
    "stage": "writing",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "QUEUE"
   },
   {
    "path": "components/creative-diversity",
@@ -553,7 +604,8 @@
    "workflow": "all",
    "stage": "launch",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "MEDIA"
   },
   {
    "path": "components/identity-training",
@@ -563,7 +615,8 @@
    "workflow": "all",
    "stage": "production",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "CAST"
   },
   {
    "path": "components/objects",
@@ -573,7 +626,8 @@
    "workflow": "all",
    "stage": "production",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "CAST"
   },
   {
    "path": "components/generative-model-house",
@@ -583,7 +637,8 @@
    "workflow": "all",
    "stage": "production",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "PRIZM"
   },
   {
    "path": "components/model-inputs",
@@ -593,7 +648,8 @@
    "workflow": "all",
    "stage": "production",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "PRIZM"
   },
   {
    "path": "components/models",
@@ -603,7 +659,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/reference-edit",
@@ -613,7 +670,8 @@
    "workflow": "image",
    "stage": "edit",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "IMAGE"
   },
   {
    "path": "components/editor-onboarding",
@@ -623,7 +681,8 @@
    "workflow": "all",
    "stage": "production",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "HANDOFF"
   },
   {
    "path": "components/review",
@@ -633,7 +692,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "LOOP"
   },
   {
    "path": "components/handoff-standard",
@@ -643,7 +703,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "HANDOFF"
   },
   {
    "path": "components/naming",
@@ -653,7 +714,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/marketing-chain-checks",
@@ -663,7 +725,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/client-copies",
@@ -673,7 +736,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/creator-kit",
@@ -683,7 +747,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/brand-sync",
@@ -693,7 +758,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/onboarding",
@@ -703,7 +769,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/brand-intake",
@@ -713,7 +780,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/records",
@@ -723,7 +791,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/chain-mirror",
@@ -733,7 +802,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/brandpath",
@@ -743,7 +813,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/brand-finder",
@@ -753,7 +824,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/apify",
@@ -763,7 +835,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/system",
@@ -773,7 +846,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "OPS"
   },
   {
    "path": "components/video-studio",
@@ -783,7 +857,8 @@
    "workflow": "video",
    "stage": "production",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "VIDEO"
   },
   {
    "path": "components/always-on",
@@ -793,7 +868,8 @@
    "workflow": "system",
    "stage": "",
    "steps": [],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "OPS"
   },
   {
    "path": "components/promo-pack",
@@ -807,7 +883,8 @@
     "approve",
     "hand"
    ],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "PRIZM"
   },
   {
    "path": "components/flywheel",
@@ -821,7 +898,8 @@
     "show",
     "column"
    ],
-   "basis": "draft"
+   "basis": "draft",
+   "lane": "LOOP"
   },
   {
    "path": "components/action-log",
@@ -829,30 +907,336 @@
    "does": "Keeps one record of every change to the business, scored on its return",
    "role": "brand-operator",
    "workflow": "all",
-   "stage": null,
+   "stage": "launch",
    "steps": [],
-   "basis": "source"
+   "basis": "source",
+   "lane": "MEDIA"
   },
   {
    "path": "components/media-buying",
-   "kind": "engine",
-   "does": "Judges every live Meta ad against its offer's break-even and records the owner's calls",
+   "kind": "tool",
+   "does": "Reads any brand's ad account and store sales, runs its kill and scale rules on a clock, and takes the chosen actions",
    "role": "media-buyer",
    "workflow": "all",
    "stage": "launch",
    "steps": [
+    "read",
+    "judge",
+    "show",
+    "take",
+    "clock",
     "analyze",
-    "decide",
-    "act"
+    "decide"
    ],
    "lane": "MEDIA",
    "jobs": {
+    "read": "none",
+    "judge": "none",
+    "show": "none",
+    "take": "none",
+    "clock": "none",
     "analyze": "none",
-    "decide": "none",
-    "act": "none"
+    "decide": "none"
    },
    "keep": "new",
    "basis": "source"
+  },
+  {
+   "path": "components/3d-recipes",
+   "kind": "library",
+   "does": "Keeps every 3D build as code that reruns in any account",
+   "role": "video-producer",
+   "workflow": "all",
+   "stage": "production",
+   "steps": [],
+   "basis": "draft",
+   "lane": "CAST"
+  },
+  {
+   "path": "components/ad-volume",
+   "kind": "tool",
+   "does": "Makes video ads in daily volume from one command",
+   "role": "video-producer",
+   "workflow": "video",
+   "stage": "production",
+   "steps": [],
+   "basis": "draft",
+   "lane": "VIDEO"
+  },
+  {
+   "path": "components/brand-bridge",
+   "kind": "tool",
+   "does": "Connects to a brand's own repository live and saves back only named files",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/creative-strategist",
+   "kind": "tool",
+   "does": "Turns one sentence into the ask record the writing reads",
+   "role": "creative-strategist",
+   "workflow": "all",
+   "stage": "writing",
+   "steps": [],
+   "basis": "draft",
+   "lane": "COPY"
+  },
+  {
+   "path": "components/editor-skills",
+   "kind": "definitions",
+   "does": "The skills editors trigger to pull briefs, edit and deliver",
+   "role": "creator-manager",
+   "workflow": "all",
+   "stage": "edit",
+   "steps": [],
+   "basis": "draft",
+   "lane": "HANDOFF"
+  },
+  {
+   "path": "components/ingredient-evidence",
+   "kind": "tool",
+   "does": "Finds published studies on an ingredient and a problem, every line linked",
+   "role": "creative-strategist",
+   "workflow": "all",
+   "stage": "writing",
+   "steps": [],
+   "basis": "draft",
+   "lane": "COPY"
+  },
+  {
+   "path": "components/job-meter",
+   "kind": "engine",
+   "does": "Runs nightly jobs under a money cap and records every run",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/kalodata",
+   "kind": "engine",
+   "does": "Ranks what is selling on TikTok Shop by estimated revenue",
+   "role": "swiper",
+   "workflow": "all",
+   "stage": "swipe",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PRIZM"
+  },
+  {
+   "path": "components/media-render",
+   "kind": "library",
+   "does": "Renders a saved media record for review panels",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/motion",
+   "kind": "engine",
+   "does": "Turns real footage into the movement for each AI clip and checks the take",
+   "role": "video-producer",
+   "workflow": "video",
+   "stage": "production",
+   "steps": [],
+   "basis": "draft",
+   "lane": "VIDEO"
+  },
+  {
+   "path": "components/page-features",
+   "kind": "tool",
+   "does": "Numbers the features on a page so people mark keep, drop or change",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/page-picture-review",
+   "kind": "tool",
+   "does": "Review desk that numbers a page's picture slots and records each call",
+   "role": "page-builder",
+   "workflow": "page",
+   "stage": "edit",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PAGES"
+  },
+  {
+   "path": "components/page-production",
+   "kind": "tool",
+   "does": "Lays out and builds the written page with its pictures",
+   "role": "page-builder",
+   "workflow": "page",
+   "stage": "production",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PAGES"
+  },
+  {
+   "path": "components/page-teardown",
+   "kind": "tool",
+   "does": "Strips a web page to its structure",
+   "role": "creative-strategist",
+   "workflow": "page",
+   "stage": "teardown",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PAGES"
+  },
+  {
+   "path": "components/page-writing",
+   "kind": "tool",
+   "does": "Writes a new page for the brand on a torn-down structure",
+   "role": "creative-strategist",
+   "workflow": "page",
+   "stage": "writing",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PAGES"
+  },
+  {
+   "path": "components/product-tracker",
+   "kind": "tool",
+   "does": "Finds which products are winning and growing now",
+   "role": "swiper",
+   "workflow": "all",
+   "stage": "swipe",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PRIZM"
+  },
+  {
+   "path": "components/profiles",
+   "kind": "library",
+   "does": "The one door to a person and the standard a profile is checked against",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/qc-checks",
+   "kind": "engine",
+   "does": "Proposes fixes on finished work; never passes or holds",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/revision",
+   "kind": "tool",
+   "does": "Applies the owner's feedback to one piece, only the asked changes",
+   "role": "creative-strategist",
+   "workflow": "all",
+   "stage": "edit",
+   "steps": [],
+   "basis": "draft",
+   "lane": "LOOP"
+  },
+  {
+   "path": "components/run-lanes",
+   "kind": "tool",
+   "does": "Keeps runs private and shares only a brand's own lane with its team",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/session-teardown",
+   "kind": "tool",
+   "does": "Reads session recordings and writes the one page change to test",
+   "role": "page-builder",
+   "workflow": "page",
+   "stage": "teardown",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PAGES"
+  },
+  {
+   "path": "components/stage-handoff",
+   "kind": "definitions",
+   "does": "Holds the video chain's hand-off chains and roles as data",
+   "role": "video-editor",
+   "workflow": "video",
+   "stage": "edit",
+   "steps": [],
+   "basis": "draft",
+   "lane": "VIDEO"
+  },
+  {
+   "path": "components/trendtrack",
+   "kind": "tool",
+   "does": "Finds scaling ecom brands and ads and files them as paid swipes",
+   "role": "swiper",
+   "workflow": "all",
+   "stage": "swipe",
+   "steps": [],
+   "basis": "draft",
+   "lane": "PRIZM"
+  },
+  {
+   "path": "components/video-doctrine",
+   "kind": "definitions",
+   "does": "The craft rules every video prompt reads",
+   "role": "creative-strategist",
+   "workflow": "video",
+   "stage": "writing",
+   "steps": [],
+   "basis": "draft",
+   "lane": "VIDEO"
+  },
+  {
+   "path": "components/winners",
+   "kind": "tool",
+   "does": "Feeds ad results back into the writing prompts",
+   "role": "media-buyer",
+   "workflow": "all",
+   "stage": "launch",
+   "steps": [],
+   "basis": "draft",
+   "lane": "LOOP"
+  },
+  {
+   "path": "components/workflow-teardown",
+   "kind": "tool",
+   "does": "Captures another platform's workflow and rebuilds it as a recipe",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [],
+   "basis": "draft",
+   "lane": "OPS"
+  },
+  {
+   "path": "components/world-skit",
+   "kind": "tool",
+   "does": "Writes a comedy skit in a world the market knows",
+   "role": "creative-strategist",
+   "workflow": "video",
+   "stage": "writing",
+   "steps": [],
+   "basis": "draft",
+   "lane": "CAST"
   }
  ]
 }
