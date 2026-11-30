@@ -1237,6 +1237,29 @@
    "steps": [],
    "basis": "draft",
    "lane": "CAST"
+  },
+  {
+   "path": "components/dispatcher",
+   "kind": "engine",
+   "does": "Runs each job on the first runner with room (claude-1, claude-2, codex, cheap) and logs every run",
+   "role": "system-builder",
+   "workflow": "system",
+   "stage": "",
+   "steps": [
+    "route",
+    "run",
+    "rest",
+    "log"
+   ],
+   "lane": "OPS",
+   "jobs": {
+    "route": "none",
+    "run": "none",
+    "rest": "none",
+    "log": "none"
+   },
+   "keep": "new",
+   "basis": "source"
   }
  ]
 }
