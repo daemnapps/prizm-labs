@@ -208,3 +208,44 @@ class ParseReset(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SignIn(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env = mock.patch.dict(os.environ, {"DISPATCH_RUNS": self.tmp.name})
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_signed_out_answer_is_not_cached(self):
+        answers = [{"ok": False, "email": None, "expires": None, "token": False},
+                   {"ok": True, "email": "b@x", "expires": "2026-12-29T09:09:23.749Z", "token": False}]
+        with mock.patch.object(doors, "claude_login", lambda cfg: answers.pop(0)):
+            self.assertEqual(dispatch.signed_in("claude-2", {"kind": "claude"}), (False, None))
+            self.assertEqual(dispatch.signed_in("claude-2", {"kind": "claude"}), (True, "b@x"))   # asked again
+            self.assertEqual(dispatch.signed_in("claude-2", {"kind": "claude"}), (True, "b@x"))   # cached now
+            self.assertIn("sign-in ends", dispatch.signin_note("claude-2", {"kind": "claude"}))
+
+    def test_token_note_and_env(self):
+        tok = "sk-ant-oat01-" + "A" * 90
+        with mock.patch.object(doors, "long_life_token", lambda cfg: tok):
+            env = doors.claude_env({"kind": "claude", "token_key": "X"})
+        self.assertEqual(env["CLAUDE_CODE_OAUTH_TOKEN"], tok)
+        with mock.patch.object(doors, "claude_login", lambda cfg: {"ok": True, "email": "a", "expires": None, "token": True}):
+            self.assertEqual(dispatch.signin_note("claude-1", {"kind": "claude"}), "long-life token")
+
+    def test_token_from_screen(self):
+        tok = "sk-ant-oat01-" + "Ab3_-" * 20
+        one = "\x1b[32mYour token:\x1b[0m\r\n" + tok + "\r\n\r\nStore this token securely.\r\n"
+        self.assertEqual(doors.token_candidates(one), [tok])
+        wrapped = "\x1b[1m" + tok[:80] + "\x1b[0m\r\n" + tok[80:] + "\r\n\r\nStore this token\r\n"
+        self.assertEqual(doors.token_candidates(wrapped)[0], tok)
+        self.assertEqual(doors.token_candidates("no token here"), [])
+
+    def test_save_key_replaces_line_owner_only(self):
+        p = Path(self.tmp.name) / ".env"
+        p.write_text("A=1\nCLAUDE_2_OAUTH_TOKEN=\nB=2\n")
+        dispatch.save_key("CLAUDE_2_OAUTH_TOKEN", "sk-ant-oat01-x", env_file=str(p))
+        self.assertEqual(p.read_text(), "A=1\nCLAUDE_2_OAUTH_TOKEN=sk-ant-oat01-x\nB=2\n")
+        self.assertEqual(oct(p.stat().st_mode & 0o777), "0o600")

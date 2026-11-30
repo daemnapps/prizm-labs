@@ -21,11 +21,36 @@ def result(outcome, text="", model=None, tokens_in=None, tokens_out=None, cost_u
             "cost_usd": cost_usd, "reset_at": reset_at, "error": (error or "")[:300] or None}
 
 
+def _loader():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_dispatch_keys_loader", HERE.parent / "keys" / "loader.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def long_life_token(cfg):
+    """The runner's long-life token (`claude setup-token`) from Prizm's key loader, or None. Never printed."""
+    name = cfg.get("token_key")
+    if not name:
+        return None
+    try:
+        v = (_loader().key(name, required=False) or "").strip()
+    except Exception:
+        return None
+    return v if v.startswith("sk-ant-oat") else None
+
+
 def claude_env(cfg):
+    """The plain environment for one claude runner: its own config folder, and its long-life token when Prizm
+    holds one (a token outlives the browser sign-in, so unattended runs keep going)."""
     from run_kit import claude_door
     env = dict(claude_door.base_env())
     if cfg.get("config_dir"):
         env["CLAUDE_CONFIG_DIR"] = os.path.expanduser(cfg["config_dir"])
+    tok = long_life_token(cfg)
+    if tok:
+        env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
     return env
 
 
@@ -113,14 +138,54 @@ def openrouter_has_key():
 
 
 def claude_login(cfg):
-    """(signed_in, email) from `claude auth status`. Folder missing -> no call. Never prints a credential."""
+    """{"ok", "email", "expires", "token"} from `claude auth status` under the runner's own config folder (the
+    credential itself sits in the Keychain or a token; only the CLI can tell). Folder missing -> no call."""
     cd = cfg.get("config_dir")
+    tok = bool(long_life_token(cfg))
     if cd and not Path(os.path.expanduser(cd)).is_dir():
-        return False, None
+        return {"ok": False, "email": None, "expires": None, "token": tok}
     try:
         r = subprocess.run([__import__("run_kit.claude_door", fromlist=["x"]).binary(), "auth", "status"],
                            capture_output=True, text=True, timeout=30, env=claude_env(cfg))
         d = json.loads(r.stdout)
-        return bool(d.get("loggedIn")), d.get("email")
+        return {"ok": bool(d.get("loggedIn")), "email": d.get("email"),
+                "expires": None if tok else d.get("loginExpiresAt"), "token": tok}
     except Exception:
-        return False, None
+        return {"ok": False, "email": None, "expires": None, "token": tok}
+
+
+TOKEN = re.compile(r"sk-ant-oat\d*-[A-Za-z0-9_\-]{20,}")
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\x1b[()][A-Z0-9]")
+
+
+def token_candidates(screen):
+    """Long-life tokens a recorded `claude setup-token` screen may hold, likeliest first: the token as printed on
+    one line, and (when the terminal wrapped it) joined with the lines that continue it. Colour codes removed."""
+    text = ANSI.sub("", screen or "").replace("\r", "")
+    i = text.find("sk-ant-oat")
+    if i < 0:
+        return []
+    lines = text[i:].split("\n")
+    first = re.match(r"[A-Za-z0-9_\-]*", lines[0]).group(0)
+    out, tok = [], first
+    for line in lines[1:]:
+        piece = line.strip()
+        if not piece or not re.fullmatch(r"[A-Za-z0-9_\-]+", piece):
+            break
+        tok += piece
+        out.append(tok)
+    out = sorted(set(out), key=len, reverse=True) + [first]
+    return [t for t in out if TOKEN.fullmatch(t)]
+
+
+def token_works(tok, cfg):
+    """True when `claude auth status` signs in on this token alone (checked before anything is saved)."""
+    from run_kit import claude_door
+    env = dict(claude_door.base_env(), CLAUDE_CODE_OAUTH_TOKEN=tok)
+    if cfg.get("config_dir"):
+        env["CLAUDE_CONFIG_DIR"] = os.path.expanduser(cfg["config_dir"])
+    try:
+        r = subprocess.run([claude_door.binary(), "auth", "status"], capture_output=True, text=True, timeout=30, env=env)
+        return bool(json.loads(r.stdout).get("loggedIn"))
+    except Exception:
+        return False

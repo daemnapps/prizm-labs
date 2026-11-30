@@ -5,6 +5,7 @@
     python3 dispatch.py dry [--job KIND]
     python3 dispatch.py status [--json]
     python3 dispatch.py claude-2 [--prepare]
+    python3 dispatch.py token claude-1|claude-2 [--again]   (long-life token into Prizm's .env, never shown)
 
 Exit codes: 0 ok, 1 failed, 3 no runner with room. Stdlib only, Python 3.9."""
 import argparse
@@ -34,18 +35,45 @@ def config():
 
 # ------------------------------------------------------------------ sign-in
 
-def signed_in(name, cfg, fresh=False):
-    """(ok, email) for a claude runner, cached 10 minutes in state under "_signin"."""
+def login_info(name, cfg, fresh=False):
+    """{"ok", "email", "expires", "token"} for a claude runner. Only a signed-in answer is kept (10 minutes): a
+    signed-out one is asked again every time, so a sign-in shows the moment it lands."""
     now = time.time()
     cache = rest.load().get("_signin") or {}
     c = cache.get(name)
-    if c and not fresh and now - c.get("at", 0) < SIGNIN_TTL:
-        return bool(c.get("ok")), c.get("email")
-    ok, email = doors.claude_login(cfg)
+    if c and c.get("ok") and "token" in c and not fresh and now - c.get("at", 0) < SIGNIN_TTL:
+        return c
+    info = dict(doors.claude_login(cfg), at=now)
     cache = dict(cache)
-    cache[name] = {"at": now, "ok": ok, "email": email}
+    if info["ok"]:
+        cache[name] = info
+    else:
+        cache.pop(name, None)
     rest.update("_signin", cache)
-    return ok, email
+    return info
+
+
+def signed_in(name, cfg, fresh=False):
+    """(ok, email) for a claude runner."""
+    i = login_info(name, cfg, fresh)
+    return bool(i.get("ok")), i.get("email")
+
+
+def signin_note(name, cfg):
+    """'long-life token' or 'sign-in ends Dec 1 17:07' for a claude runner; '' otherwise."""
+    if cfg.get("kind") != "claude":
+        return ""
+    i = login_info(name, cfg)
+    if i.get("token"):
+        return "long-life token"
+    exp = i.get("expires")
+    if not exp:
+        return ""
+    try:
+        t = datetime.fromisoformat(exp.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return ""
+    return "sign-in ends %s" % _hhmm(t)
 
 
 def _hhmm(epoch):
@@ -253,14 +281,16 @@ def cmd_status(a):
             if em and em == e1:
                 txt += " (same account as claude-1)"
         k = counts.get(n, {"runs": 0, "ok": 0, "tokens": 0, "usd": 0.0})
-        rows.append({"runner": n, "state": txt, "today": k, "untested": bool(rc.get("untested"))})
+        note = signin_note(n, rc) if st != "no-login" else ""
+        rows.append({"runner": n, "state": txt, "signin": note, "today": k, "untested": bool(rc.get("untested"))})
     if a.json:
         print(json.dumps({"runners": rows, "order": c["order"]}))
         return 0
     for r in rows:
         k = r["today"]
-        print("%-9s | %-34s | today: %d runs, ok %d, %d tokens, $%.2f%s" % (
-            r["runner"], r["state"], k["runs"], k["ok"], k["tokens"], k["usd"], " | untested" if r["untested"] else ""))
+        print("%-9s | %-34s | %-26s | today: %d runs, ok %d, %d tokens, $%.2f%s" % (
+            r["runner"], r["state"], r["signin"], k["runs"], k["ok"], k["tokens"], k["usd"],
+            " | untested" if r["untested"] else ""))
     for j, o in c["order"].items():
         print("%-8s %s" % (j, " > ".join(o) if o else "no model"))
     return 0
@@ -283,6 +313,61 @@ def cmd_claude2(a):
     return 0
 
 
+def save_key(name, value, env_file=None):
+    """Write NAME=value into Prizm's .env (replace the line, or add it), owner-only. The value is never printed."""
+    p = Path(env_file) if env_file else HERE.parents[1] / ".env"
+    lines = p.read_text().splitlines() if p.is_file() else []
+    out, done = [], False
+    for ln in lines:
+        if re.match(r"\s*(export\s+)?%s\s*=" % re.escape(name), ln):
+            if not done:
+                out.append("%s=%s" % (name, value))
+                done = True
+            continue
+        out.append(ln)
+    if not done:
+        out.append("%s=%s" % (name, value))
+    p.write_text("\n".join(out) + "\n")
+    os.chmod(str(p), 0o600)
+
+
+def cmd_token(a):
+    """Make a runner's long-life token: `claude setup-token` under its own config folder, in this terminal.
+    The screen is recorded to a private temp file only long enough to lift the token into Prizm's .env."""
+    import shutil
+    import tempfile
+    rc = config()["runners"].get(a.runner) or {}
+    if rc.get("kind") != "claude" or not rc.get("token_key"):
+        print("%s has no long-life token slot" % a.runner)
+        return 1
+    if doors.long_life_token(rc) and not a.again:
+        print("%s: long-life token already in Prizm's .env (--again to replace it)" % a.runner)
+        return 0
+    env = {**os.environ, **{k: v for k, v in doors.claude_env(rc).items() if k == "CLAUDE_CONFIG_DIR"}}
+    env.pop("CLAUDE_CODE_OAUTH_TOKEN", None)
+    fd, rec = tempfile.mkstemp(prefix="setup-token-")
+    os.close(fd)
+    os.chmod(rec, 0o600)
+    try:
+        subprocess.run(["script", "-q", rec, shutil.which("claude") or "claude", "setup-token"], env=env)
+        tok = next((t for t in doors.token_candidates(Path(rec).read_text(errors="replace"))
+                    if doors.token_works(t, rc)), None)
+    finally:
+        try:
+            with open(rec, "r+") as f:
+                f.write("\0" * os.path.getsize(rec))
+        except OSError:
+            pass
+        os.remove(rec)
+    if not tok:
+        print("%s: no working token came back; nothing saved" % a.runner)
+        return 1
+    save_key(rc["token_key"], tok)
+    login_info(a.runner, rc, fresh=True)
+    print("%s: long-life token checked and saved to Prizm's .env as %s" % (a.runner, rc["token_key"]))
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="dispatch")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -299,8 +384,11 @@ def main(argv=None):
     s.add_argument("--json", action="store_true")
     c2 = sub.add_parser("claude-2")
     c2.add_argument("--prepare", action="store_true")
+    t = sub.add_parser("token")
+    t.add_argument("runner")
+    t.add_argument("--again", action="store_true")
     a = p.parse_args(argv)
-    return {"run": cmd_run, "dry": cmd_dry, "status": cmd_status, "claude-2": cmd_claude2}[a.cmd](a)
+    return {"run": cmd_run, "dry": cmd_dry, "status": cmd_status, "claude-2": cmd_claude2, "token": cmd_token}[a.cmd](a)
 
 
 if __name__ == "__main__":

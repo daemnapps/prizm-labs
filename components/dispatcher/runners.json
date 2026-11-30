@@ -1,7 +1,7 @@
 {
   "runners": {
-    "claude-1": {"kind": "claude", "config_dir": null, "note": "this Mac's current Claude login"},
-    "claude-2": {"kind": "claude", "config_dir": "~/.claude-accounts/claude-2", "note": "second Claude account, signed in once"},
+    "claude-1": {"kind": "claude", "config_dir": null, "token_key": "CLAUDE_CODE_OAUTH_TOKEN", "note": "this Mac's current Claude login"},
+    "claude-2": {"kind": "claude", "config_dir": "~/.claude-accounts/claude-2", "token_key": "CLAUDE_2_OAUTH_TOKEN", "note": "second Claude account, signed in once"},
     "codex":    {"kind": "codex",  "model": null, "note": "codex exec on this Mac's login"},
     "cheap":    {"kind": "openrouter", "model": "gpt-6-luna", "untested": true, "note": "an OpenRouter model from models.json"}
   },
